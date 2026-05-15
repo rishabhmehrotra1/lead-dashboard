@@ -378,6 +378,7 @@ def fig_hour_pattern(data):
 # ─────────────────────── DASH APP ──────────────────────────────────────
 
 app = Dash(__name__, title="Lead Source Intelligence Dashboard")
+server = app.server
 
 # CSS injection
 app.index_string = '''<!DOCTYPE html>
@@ -774,4 +775,6 @@ if __name__ == "__main__":
     print(f"📊 Loaded {len(df)} leads from {df['source'].nunique()} sources")
     print(f"🌐 Open: http://127.0.0.1:8050")
     print("─" * 45 + "\n")
-    app.run(debug=False, port=10000)
+    # app.run(debug=False, port=8050)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port, debug=False)
