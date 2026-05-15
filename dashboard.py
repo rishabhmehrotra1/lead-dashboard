@@ -774,4 +774,4 @@ if __name__ == "__main__":
     print(f"📊 Loaded {len(df)} leads from {df['source'].nunique()} sources")
     print(f"🌐 Open: http://127.0.0.1:8050")
     print("─" * 45 + "\n")
-    app.run(debug=False, port=8050)
+    app.run(debug=False, port=10000)
